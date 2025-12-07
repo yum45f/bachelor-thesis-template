@@ -1,0 +1,59 @@
+\chapter{実装}\label{chap:implementation}
+
+本章では，提案手法の実装について述べる．
+
+\section{実装環境}\label{sec:environment}
+
+プロトタイプシステムの実装環境を\cref{tab:environment}に示す．
+
+% \begin{table}[htbp]
+%   \centering
+%   \caption{実装環境}\label{tab:environment}
+%   \begin{tabular}{ll}
+%     \toprule
+%     項目 & 仕様 \\
+%     \midrule
+%     OS & Ubuntu 22.04 LTS \\
+%     プログラミング言語 & Python 3.11 \\
+%     フレームワーク & Django 4.2 \\
+%     データベース & PostgreSQL 15 \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+
+\section{主要モジュールの実装}\label{sec:modules}
+
+\subsection{□□モジュール}\label{sec:modules:module-a}
+
+□□モジュールは，◇◇を実現するための中核的なモジュールである．
+このモジュールでは，〇〇アルゴリズムを用いて××を処理する．
+
+主要なクラスとその役割を以下に示す．
+
+\begin{itemize}
+  \item \texttt{MainProcessor}クラス：△△を担当
+  \item \texttt{DataManager}クラス：□□を管理
+  \item \texttt{Validator}クラス：◇◇を検証
+\end{itemize}
+
+\subsection{〇〇マネージャ}\label{sec:modules:manager}
+
+〇〇マネージャは，××の管理を担当する．
+データの永続化には，PostgreSQLを使用している．
+
+\section{インターフェース}\label{sec:interface}
+
+システムのインターフェースとして，REST APIを提供している．
+主要なエンドポイントを以下に示す．
+
+\begin{itemize}
+  \item \texttt{POST /api/register}：新規登録
+  \item \texttt{GET /api/query}：情報の取得
+  \item \texttt{PUT /api/update}：情報の更新
+  \item \texttt{DELETE /api/revoke}：削除
+\end{itemize}
+
+%%% Local Variables:
+%%% mode: japanese-latex
+%%% TeX-master: "../thesis"
+%%% End:

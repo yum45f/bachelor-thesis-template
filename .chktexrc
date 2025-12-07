@@ -1,0 +1,5 @@
+# ChkTeX設定ファイル
+# Unicode/UTF-8関連の警告を無効化
+
+# Warning 19: Use "'" instead of "´"
+CmdLine { -n19 }

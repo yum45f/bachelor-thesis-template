@@ -1,0 +1,23 @@
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.log
+*.lot
+*.out.ps
+*.toc
+*.xbb
+*.run.xml
+*.bcf
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+out/
+
+# Node
+node_modules/
+
+# macOS
+.DS_Store

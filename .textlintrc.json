@@ -1,0 +1,15 @@
+{
+  "plugins": ["latex2e"],
+  "rules": {
+    "preset-ja-technical-writing": {
+      "ja-no-mixed-period": {
+        "periodMark": "．"
+      },
+      "ja-no-redundant-expression": true,
+      "no-doubled-joshi": true,
+      "sentence-length": {
+        "max": 120
+      }
+    }
+  }
+}

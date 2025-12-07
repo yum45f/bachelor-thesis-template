@@ -1,0 +1,199 @@
+\documentclass[12pt,a4paper]{ltjsreport}
+
+% === 基本設定 ===
+\usepackage{fontspec}
+\usepackage[japanese]{babel}
+
+% === レイアウト設定 ===
+\usepackage{geometry}
+\geometry{
+  a4paper,
+  margin=25mm,
+  top=30mm,
+  bottom=30mm
+}
+\usepackage[indent]{parskip}
+
+% === 数学関連 ===
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{chngcntr}
+
+% === 図表関連 ===
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+
+% === フロート環境 ===
+\usepackage{float}
+\usepackage{placeins}
+
+% === 図の前後のスペース調整 ===
+\setlength{\textfloatsep}{30pt plus 2pt minus 4pt}  % ページ上部/下部の図と本文の間隔
+\setlength{\intextsep}{30pt plus 2pt minus 2pt}     % [h]配置の図と本文の間隔
+
+% === 図表番号を全体通し番号に設定 ===
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{equation}{chapter}
+
+% === 文献管理 ===
+\usepackage[style=ieee,backend=biber,sorting=none,language=english]{biblatex}
+\DeclareLanguageMapping{japanese}{english}
+\addbibresource{cites.bib}
+
+% === ハイパーリンク ===
+\usepackage[
+  pdfencoding=auto,
+  colorlinks=false,
+  bookmarks=false,
+  hidelinks
+]{hyperref}
+\usepackage{url}
+
+% === コードリスト ===
+\usepackage{listings}
+\usepackage{xcolor}
+
+% コードリストの設定
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries\color{blue},
+  numbers=left,
+  numbersep=8pt,
+  tabsize=2,
+  breaklines=true,
+  breakatwhitespace=true,
+  frame=single,
+  showstringspaces=false,
+  captionpos=b
+}
+
+% === その他のパッケージ ===
+\usepackage{enumitem}
+\setlist{noitemsep}
+\usepackage{comment}
+\usepackage{fancyhdr}
+\usepackage{indentfirst}
+\usepackage{cleveref}
+
+% === 日本語用の設定 ===
+\renewcommand{\lstlistingname}{プログラム}
+\renewcommand{\bibname}{参考文献}
+
+\newcommand{\crefpairconjunction}{と}
+\newcommand{\crefrangeconjunction}{から}
+\newcommand{\crefmiddleconjunction}{，}
+\newcommand{\creflastconjunction}{，および}
+
+% === フロート設定の改善 ===
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+% === cleveref日本語設定 ===
+\crefname{figure}{図}{図}
+\crefname{table}{表}{表}
+\crefname{equation}{式}{式}
+\crefname{chapter}{章}{章}
+\crefname{section}{節}{節}
+\crefname{subsection}{節}{節}
+\crefname{subsubsection}{節}{節}
+\crefname{page}{ページ}{ページ}
+\crefname{listing}{リスト}{リスト}
+\crefname{appendix}{付録}{付録}
+\crefname{item}{項目}{項目}
+
+\Crefname{figure}{図}{図}
+\Crefname{table}{表}{表}
+\Crefname{equation}{式}{式}
+\Crefname{chapter}{章}{章}
+\Crefname{section}{節}{節}
+\Crefname{subsection}{節}{節}
+\Crefname{subsubsection}{節}{節}
+
+% カスタム参照フォーマット
+\crefformat{chapter}{第#2#1#3章}
+\Crefformat{chapter}{第#2#1#3章}
+\crefformat{section}{第#2#1#3節}
+\Crefformat{section}{第#2#1#3節}
+\crefformat{subsection}{第#2#1#3節}
+\Crefformat{subsection}{第#2#1#3節}
+\crefformat{subsubsection}{第#2#1#3節}
+\Crefformat{subsubsection}{第#2#1#3節}
+
+% === ページスタイル ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\fancyhead[L]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% === 章・節マーク設定（日本語対応） ===
+\renewcommand{\chaptermark}[1]{\markboth{第\thechapter{}章\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+
+% === カスタム列タイプ ===
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+
+% === 文書情報 ===
+\title{論文タイトルをここに記入}
+\date{\today}
+
+% === カスタムコマンド ===
+\newcommand{\etitle}{English Title Here}
+\newcommand{\eauthor}{Your Name}
+\newcommand{\jauthor}{あなたの名前}
+\newcommand{\dept}{あなたの大学・学部}
+\newcommand{\edept}{Your Faculty Name}
+
+\begin{document}
+
+% === 前付け ===
+\pagenumbering{roman}
+\input{src/titlepage}
+
+\input{src/abstract_japanese}
+\clearpage
+
+\input{src/abstract_english}
+\clearpage
+
+% === 目次 ===
+\tableofcontents
+\clearpage
+
+\listoffigures
+\clearpage
+
+\listoftables
+\clearpage
+
+% === 本文 ===
+\pagenumbering{arabic}
+
+\input{src/1_introduction}
+\input{src/2_background}
+\input{src/3_problem}
+\input{src/4_proposal}
+\input{src/5_implementation}
+\input{src/6_evaluation}
+\input{src/7_conclusion}
+
+% === 後付け ===
+\input{src/acknowledgement}
+
+% === 付録 ===
+% \appendix
+% \input{src/appendix} % 必要に応じてコメントアウト
+
+% === 参考文献 ===
+\printbibliography[title=参考文献]
+
+\end{document}

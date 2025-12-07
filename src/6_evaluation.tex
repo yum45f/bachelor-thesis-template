@@ -1,0 +1,73 @@
+\chapter{評価}\label{chap:evaluation}
+
+本章では，提案手法の評価について述べる．
+
+\section{評価方法}\label{sec:eval-method}
+
+提案手法の有効性を検証するため，以下の観点から評価を行う．
+
+\begin{itemize}
+  \item 機能性：\cref{sec:requirements}で述べた要求事項を満たしているか
+  \item 性能：実用的な処理時間で動作するか
+  \item 拡張性：大規模な環境でも利用可能か
+\end{itemize}
+
+\section{機能評価}\label{sec:functional-eval}
+
+\subsection{要求事項の達成度}\label{sec:functional-eval:achievement}
+
+\cref{sec:requirements}で定義した各要求事項に対する達成度を評価した．
+評価結果を\cref{tab:requirements}に示す．
+
+% \begin{table}[htbp]
+%   \centering
+%   \caption{要求事項の達成度}\label{tab:requirements}
+%   \begin{tabular}{lc}
+%     \toprule
+%     要求事項 & 達成度 \\
+%     \midrule
+%     要求1 & 達成 \\
+%     要求2 & 達成 \\
+%     要求3 & 達成 \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+
+すべての要求事項について，提案手法が満たしていることを確認した．
+
+\section{性能評価}\label{sec:performance-eval}
+
+\subsection{処理時間の測定}\label{sec:performance-eval:time-measurement}
+
+各処理の実行時間を測定した．
+測定結果を\cref{fig:performance}に示す．
+
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.8\linewidth]{figs/performance.pdf}
+%   \caption{処理時間の測定結果}\label{fig:performance}
+% \end{figure}
+
+すべての処理が1秒以内に完了しており，実用的な性能を持つことを確認した．
+
+\subsection{スケーラビリティ}\label{sec:performance-eval:scalability}
+
+データ量を増加させた場合の性能変化を評価した．
+その結果，データ量が10倍になっても，処理時間の増加は2倍程度に抑えられることが分かった．
+
+\section{考察}\label{sec:discussion}
+
+評価の結果，提案手法は以下の点で有効であることが示された．
+
+\begin{itemize}
+  \item すべての要求事項を満たしている
+  \item 実用的な性能を持つ
+  \item 大規模環境にも対応可能である
+\end{itemize}
+
+一方で，◇◇という点については改善の余地がある．
+
+%%% Local Variables:
+%%% mode: japanese-latex
+%%% TeX-master: "../thesis"
+%%% End:

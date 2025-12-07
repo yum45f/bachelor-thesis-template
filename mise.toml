@@ -1,0 +1,7 @@
+[tools]
+node = "24"
+
+[tasks]
+build = "latexmk -lualatex thesis.tex"
+clean = "latexmk -c"
+watch = "latexmk -lualatex -pvc thesis.tex"

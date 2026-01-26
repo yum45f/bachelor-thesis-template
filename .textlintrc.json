@@ -9,6 +9,10 @@
       "no-doubled-joshi": true,
       "sentence-length": {
         "max": 120
+      },
+      "max-kanji-continuous-len": {
+        "max": 12,
+        "allow": []
       }
     }
   }

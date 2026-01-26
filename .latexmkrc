@@ -2,24 +2,18 @@ $pdf_mode = 4;
 
 $lualatex = 'lualatex -interaction=nonstopmode -file-line-error %O %S';
 
-$biber = 'biber %O %S';
+$bibtex_use = 2;
+$biber      = 'biber %O %B';
 
 @default_files = ('thesis.tex');
 
 $out_dir = 'out';
 $aux_dir = 'out';
 
-add_cus_dep('bcf', 'bbl', 0, 'run_biber');
-sub run_biber {
-    system("biber \"$_[0]\"");
-}
-
-push @generated_exts, 'bcf', 'bbl', 'run.xml';
-
 $clean_ext = 'aux log out toc lof lot fls fdb_latexmk synctex.gz bcf bbl blg run.xml nav snm vrb';
 $clean_full_ext = 'pdf';
 
-$force_mode = 0;
+$pdf_previewer = 'open -a Skim';
+$force_mode = 1;
 
 $max_repeat = 5;
-

@@ -18,6 +18,8 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{mathtools}
 \usepackage{chngcntr}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 
 % === 図表関連 ===
 \usepackage{graphicx}
@@ -40,7 +42,7 @@
 \counterwithout{equation}{chapter}
 
 % === 文献管理 ===
-\usepackage[style=ieee,backend=biber,sorting=none,language=english]{biblatex}
+\usepackage[style=ieee,backend=biber,sorting=none]{biblatex}
 \DeclareLanguageMapping{japanese}{english}
 \addbibresource{cites.bib}
 
@@ -127,6 +129,8 @@
 \Crefformat{subsection}{第#2#1#3節}
 \crefformat{subsubsection}{第#2#1#3節}
 \Crefformat{subsubsection}{第#2#1#3節}
+\crefformat{appendix}{付録#2#1#3}
+\Crefformat{appendix}{付録#2#1#3}
 
 % === ページスタイル ===
 \pagestyle{fancy}
@@ -146,7 +150,6 @@
 \title{論文タイトルをここに記入}
 \date{\today}
 
-% === カスタムコマンド ===
 \newcommand{\etitle}{English Title Here}
 \newcommand{\eauthor}{Your Name}
 \newcommand{\jauthor}{あなたの名前}
@@ -190,8 +193,9 @@
 \input{src/acknowledgement}
 
 % === 付録 ===
-% \appendix
-% \input{src/appendix} % 必要に応じてコメントアウト
+\appendix
+\crefalias{chapter}{appendix}
+\input{src/appendix} % 必要に応じてコメントアウト
 
 % === 参考文献 ===
 \printbibliography[title=参考文献]

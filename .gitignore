@@ -15,9 +15,18 @@
 *.fdb_latexmk
 *.fls
 out/
+thesis.pdf
 
 # Node
 node_modules/
 
 # macOS
 .DS_Store
+
+# Drawio
+.$*.drawio*
+
+# Project specific
+comments
+resume
+etc

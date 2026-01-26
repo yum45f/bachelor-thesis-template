@@ -1,69 +1,82 @@
-RG-thesis-template
-=====
-RGの卒論TeXテンプレート
-## Files
+# 卒業論文 LaTeX テンプレート
+
+日本語の卒業論文を執筆するためのLaTeXテンプレートです．
+
+## 必要な環境
+
+- LaTeX環境（LuaLaTeX対応）
+  - Linux: TeX Live
+  - macOS: MacTeX
+  - Windows: TeX Live または W32TeX
+- Biber（文献管理）
+- latexmk（コンパイル自動化）
+- mise（タスクランナー，推奨）
+
+## ファイル構成
+
 ```
+.
+├── thesis.tex              # メインファイル
+├── cites.bib              # 文献データベース
+├── src/                   # 章ごとのTeXファイル
+│   ├── titlepage.tex      # タイトルページ
+│   ├── abstract_japanese.tex  # 日本語要旨
+│   ├── abstract_english.tex   # 英語要旨
+│   ├── 1_introduction.tex     # 序論
+│   ├── 2_background.tex       # 背景
+│   ├── 3_problem.tex          # 問題設定
+│   ├── 4_proposal.tex         # 提案手法
+│   ├── 5_implementation.tex   # 実装
+│   ├── 6_evaluation.tex       # 評価
+│   ├── 7_conclusion.tex       # 結論
+│   ├── acknowledgement.tex    # 謝辞
+│   └── appendix.tex           # 付録
+└── figs/                  # 図表ファイル
 ```
 
-## 以下以前のREADME
-# Requirement
+## 使い方
 
-* LaTeX2e with Japanese for your environment
-    * Linux - Install from usual software source of your distribution or install [Tex Live](http://www.tug.org/texlive/)
-    * Mac OS X - Install [Mac Tex](https://tug.org/mactex/)
-    * Windows - Install via [Texインストーラ3](http://www.math.sci.hokudai.ac.jp/~abenori/soft/abtexinst.html)
+### 1. 文書情報の設定
 
-* GNUMake
+`thesis.tex`の以下の部分を編集します：
 
-# Usage
+```latex
+\title{論文タイトルをここに記入}
+\newcommand{\etitle}{English Title Here}
+\newcommand{\eauthor}{Your Name}
+\newcommand{\jauthor}{あなたの名前}
+\newcommand{\dept}{あなたの大学・学部}
+\newcommand{\edept}{Your Faculty Name}
+```
 
-## 1. Fork this repository
+### 2. 本文の執筆
 
-Fork this repository to your account.
-When you push your changes to the forked repository, this repository provides URL to download your thesis PDF file.
+`src/`ディレクトリ内の各章ファイルを編集します．
 
-## 2. Change Makefile and fit it to your environement
+### 3. コンパイル
 
-Change command paths in Makefile to match your environment.
-If you are using Mac Tex, only thing you should do is that append TexLive "bin" directory to your "PATH" environement variable like below.
+#### miseを使用（推奨）
 
 ```bash
-export PATH = $PATH:/usr/local/texlive/20xx/bin/x86_64-darwin
+# ビルド
+mise run build
+
+# クリーンアップ
+mise run clean
+
+# 自動再コンパイル（ファイル変更を監視）
+mise run watch
 ```
 
-Additionary, if you are using Mac Tex, you should add a configuration below into your latex configuration file (like "/usr/local/texlive/texmf-local/web2c/texmf.cnf", this file may not exists at first) in order to create bounding box information file for images automatically.
-
-```tex
-shell_escape_commands = \
-bibtex,bibtex8,bibtexu,pbibtex,upbibtex,biber,\
-kpsewhich,\
-makeindex,mendex,texindy,\
-mpost,pmpost,upmpost,\
-repstopdf,epspdf,extractbb
-```
-
-## 3. Write your thesis
-
-* Latex files to edit is exists under the "src" directory.
-* Use files under the "bib" directory to list citations.
-
-## 4. Run "make" and create PDF
-
-When you run GNU Make on the root directory of this repository, the command will produce the PDF file like "thesis.pdf".
+#### latexmkを直接使用
 
 ```bash
-$ make
+latexmk -lualatex thesis.tex
 ```
 
-## 5. Publish and share your thesis
+出力ファイルは`out/thesis.pdf`に生成されます．
 
-Now, you can publish your thesis on the internet and share it to requiest reviews.
-To do this, just commit all changes on your directory and push it to your forked directory.
+## 免責事項
 
-```bash
-$ git add -u
-$ git commit -m "Your commit message here."
-$ git push origin gh-pages:gh-pages
-```
-
-Anyone can download and review your newest thesis on http://your_github_username.github.io/thesis/thesis.pdf now!
+このテンプレートの使用によって生じたいかなる損害（コンパイルエラーや論文形式の不備で，卒業できなかったなど）についても，作者は一切の責任を負いません．
+使用者自身の責任でご利用ください．
